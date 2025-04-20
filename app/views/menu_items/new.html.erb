@@ -1,0 +1,10 @@
+<% content_for :title, "New menu item" %>
+
+
+<%= render "form", menu_item: @menu_item %>
+
+<br>
+
+<div>
+  <%= link_to "Back to menu items", menu_items_path %>
+</div>

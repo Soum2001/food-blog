@@ -1,0 +1,55 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">🍽️ Add a New Recipe</h3>
+    </div>
+    <div class="card-body">
+      <%= form_with(model: @menu_item, local: true, html: { multipart: true }) do |form| %>
+        
+        <div class="mb-3">
+          <%= form.label :name, "Recipe Name", class: "form-label" %>
+          <%= form.text_field :name, class: "form-control", placeholder: "E.g., Margherita Pizza" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :description, class: "form-label" %>
+          <%= form.text_area :description, class: "form-control", placeholder: "A delicious Italian classic..." %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :ingredient, "Ingredients", class: "form-label" %>
+          <%= form.text_area :ingredient, class: "form-control", placeholder: "E.g., Tomato, Cheese, Basil..." %>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <%= form.label :price, class: "form-label" %>
+            <%= form.number_field :price, step: 0.01, class: "form-control", placeholder: "E.g., 9.99" %>
+          </div>
+          <div class="col-md-6">
+            <%= form.label :type, class: "form-label" %>
+           <%= form.select :type, ["Veg", "Non-Veg"], { prompt: "Select Type" }, { class: "form-select" } %>
+
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :available, "Availability", class: "form-label" %>
+          <%= form.select :available, ["Available", "Not Available"], {prompt: "Select Status"}, {class: "form-select"} %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :image, class: "form-label" %>
+          <%= form.file_field :image, class: "form-control" %>
+        </div>
+
+        <%= form.submit "Save Recipe", class: "btn btn-success" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <%= link_to "⬅ Back to Menu Items", menu_items_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
